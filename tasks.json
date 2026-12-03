@@ -1,0 +1,18 @@
+[
+  {
+    "id": "saas-landing-template",
+    "model": "step-3.7-flash",
+    "reasoning_effort": "low",
+    "max_tokens": 16384,
+    "status": "pending",
+    "prompt": "Build a complete, responsive modern SaaS landing page template using clean HTML5, CSS3, and vanilla JS (no build step). Include a hero, pricing toggle, FAQ accordion, and dark/light theme toggle."
+  },
+  {
+    "id": "python-invoice-cli",
+    "model": "step-3.7-flash",
+    "reasoning_effort": "medium",
+    "max_tokens": 16384,
+    "status": "pending",
+    "prompt": "Build a Python CLI tool that reads a JSON/CSV of line items and generates clean HTML and Markdown invoices with tax/discount calculation and unit tests."
+  }
+]
