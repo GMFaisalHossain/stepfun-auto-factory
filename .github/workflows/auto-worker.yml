@@ -1,0 +1,48 @@
+name: StepFun 24/7 Project Worker
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stepfun-auto-worker
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run StepFun worker
+        env:
+          STEPFUN_API_KEY: ${{ secrets.STEPFUN_API_KEY }}
+          STEPFUN_BASE_URL: https://api.stepfun.ai/step_plan/v1
+          MAX_RUNTIME_MINUTES: 300
+          TASK_DELAY_SEC: 5
+        run: python worker.py
+
+      - name: Commit and push generated projects
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tasks.json output/
+          if git diff --cached --quiet; then
+            echo "No new outputs to commit."
+            exit 0
+          fi
+          git commit -m "chore: generate queued StepFun projects"
+          git pull --rebase
+          git push
